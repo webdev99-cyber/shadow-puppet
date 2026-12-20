@@ -127,3 +127,4 @@ listed at `/credits.html` and in the dependencies' own packages:
 - [proxy-bootstrap](https://www.npmjs.com/package/@mercuryworkshop/proxy-bootstrap), Wisp,
   libcurl-transport and bundled dependencies (libcurl.js etc.) — see `credits.html`
 - [Express](https://expressjs.com/) — MIT
+Sat Dec 19 20:04:08 PST 2026
