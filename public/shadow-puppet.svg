@@ -1,39 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Shadow Puppet dog logo">
-  <defs>
-    <linearGradient id="sp-tile" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2c1850"/>
-      <stop offset="0.55" stop-color="#170d29"/>
-      <stop offset="1" stop-color="#0b0616"/>
-    </linearGradient>
-    <radialGradient id="sp-glow" cx="0.5" cy="0.56" r="0.5">
-      <stop offset="0" stop-color="#9d70f2" stop-opacity="0.62"/>
-      <stop offset="0.62" stop-color="#7a45d8" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#7a45d8" stop-opacity="0"/>
-    </radialGradient>
-    <clipPath id="sp-clip"><rect width="128" height="128" rx="28"/></clipPath>
-  </defs>
-  <g clip-path="url(#sp-clip)">
-    <rect width="128" height="128" fill="url(#sp-tile)"/>
-    <ellipse cx="64" cy="74" rx="56" ry="44" fill="url(#sp-glow)"/>
-    <!-- marionette control bar and strings -->
-    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M64 7v12" stroke="#d9c4ff" stroke-width="3.4" opacity="0.9"/>
-      <path d="M44 19h40" stroke="#d9c4ff" stroke-width="3.4" opacity="0.9"/>
-      <path d="M48 20 42 36" stroke="#bfa0ff" stroke-width="1.6" opacity="0.7"/>
-      <path d="M64 20v24" stroke="#bfa0ff" stroke-width="1.6" opacity="0.7"/>
-      <path d="M80 20 100 40" stroke="#bfa0ff" stroke-width="1.6" opacity="0.7"/>
-    </g>
-    <g fill="#d9c4ff" opacity="0.9">
-      <circle cx="64" cy="7" r="2.6"/>
-      <circle cx="44" cy="19" r="2.4"/>
-      <circle cx="84" cy="19" r="2.4"/>
-    </g>
-    <!-- shadow puppet dog silhouette -->
-    <path d="M95 57c8-4 12-14 10-26" fill="none" stroke="#0a0514" stroke-width="6.5" stroke-linecap="round"/>
-    <path fill="#0a0514" d="M16 57c0-5 4-8 10-8l7-5 8-21 10 20c9 1 19 5 31 6 8 1 14 5 15 13 1 8-1 18-2 26l0 13H84l0-13c-2-4-6-6-12-7l-12 1-4 4v15H45V86c-1-8-3-16-7-20l-8-2c-8-1-14-3-14-7z"/>
-    <!-- cut-out eye -->
-    <ellipse cx="35" cy="47" rx="2.4" ry="3" fill="#c9a9ff" opacity="0.9"/>
-    <!-- ground shadow -->
-    <ellipse cx="68" cy="105" rx="34" ry="3.4" fill="#05030b" opacity="0.55"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  
+  <path d="M 40 206
+           L 66 154
+           C 78 130, 91 116, 101 100
+           C 105 93, 107 78, 112 66
+           C 118 52, 128 38, 138 28
+           C 145 21, 154 26, 150 40
+           C 147 52, 145 66, 149 75
+           C 160 69, 174 59, 184 49
+           C 192 41, 200 50, 193 63
+           C 184 80, 169 95, 164 103
+           C 178 106, 196 109, 210 114
+           C 219 117, 219 128, 208 132
+           C 190 138, 169 140, 154 143
+           C 152 150, 166 156, 177 161
+           C 187 166, 184 176, 171 176
+           C 151 176, 132 169, 119 166
+           C 108 176, 97 192, 87 206
+           Z" fill="#cbb2eb" />
+
+  
+  <path d="M 153 143
+           C 151 150, 165 156, 176 161
+           C 184 165, 182 173, 171 173
+           C 157 173, 145 169, 135 166
+           C 142 160, 148 152, 153 143 Z" fill="#ae8cd6" />
+
+  
+  <path d="M 66 154
+           C 78 130, 91 116, 101 100
+           C 107 109, 110 120, 107 131
+           C 95 144, 82 157, 72 172 Z" fill="#b897e0" />
+
+  
+  <path d="M 40 206
+           L 66 154
+           C 78 130, 91 116, 101 100
+           C 105 93, 107 78, 112 66
+           C 118 52, 128 38, 138 28
+           C 145 21, 154 26, 150 40
+           C 147 52, 145 66, 149 75
+           C 160 69, 174 59, 184 49
+           C 192 41, 200 50, 193 63
+           C 184 80, 169 95, 164 103
+           C 178 106, 196 109, 210 114
+           C 219 117, 219 128, 208 132
+           C 190 138, 169 140, 154 143
+           C 152 150, 166 156, 177 161
+           C 187 166, 184 176, 171 176
+           C 151 176, 132 169, 119 166
+           C 108 176, 97 192, 87 206
+           Z" fill="none" stroke="#5b3d7a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

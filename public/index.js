@@ -19,6 +19,15 @@
   // injected into arbitrary pages as javascript: bookmarks, so each one must
   // stay fully self-contained (no references to anything outside its body).
 
+  // Helper to generate a long, random-looking URL similar to Puppet Master Light
+  // to avoid caching and provide a unique session for the opener.
+  function generateSessionId() {
+    const chars = "abcdefghijklmnopqrstuvwxyz0123456789";
+    let id = "";
+    for (let i = 0; i < 24; i++) id += chars.charAt(Math.floor(Math.random() * chars.length));
+    return id;
+  }
+
   function shadowPopupBookmarklet(O) {
     var sw = screen.availWidth || 1280;
     var sh = screen.availHeight || 800;
@@ -26,7 +35,7 @@
     var h = Math.max(480, Math.min(840, sh - 80));
     var left = Math.round((sw - w) / 2);
     var top = Math.round((sh - h) / 2);
-    var url = O + "/browser.html?mode=popup&src=" + encodeURIComponent(location.href);
+    var url = O + "/browser.html?mode=popup&src=" + encodeURIComponent(location.href) + "&sid=" + generateSessionId();
     var p = window.open(url, "shadow-puppet", "popup=yes,width=" + w + ",height=" + h + ",left=" + left + ",top=" + top + ",resizable=yes,scrollbars=yes");
     if (p) {
       try { p.focus(); } catch (e) {}
@@ -90,7 +99,7 @@
     function openPopup(url) {
       var p = null;
       try {
-        p = window.open(O + "/browser.html?mode=popup&src=" + encodeURIComponent(url), "shadow-puppet", popupFeatures());
+        p = window.open(O + "/browser.html?mode=popup&src=" + encodeURIComponent(url) + "&sid=" + generateSessionId(), "shadow-puppet", popupFeatures());
       } catch (e) {}
       if (p) { try { p.focus(); } catch (e) {} }
       return p;
@@ -172,7 +181,7 @@
     window.addEventListener("securitypolicyviolation", onViolation);
     if (auto) timer = setTimeout(function () { if (!handshake) onBlocked(); }, 20000);
     (document.documentElement || document.body).appendChild(host);
-    frame.src = O + "/browser.html?mode=overlay&src=" + encodeURIComponent(source);
+    frame.src = O + "/browser.html?mode=overlay&src=" + encodeURIComponent(source) + "&sid=" + generateSessionId();
   }
 
   // ── Bookmarklet link generation ────────────────────────────────────────
