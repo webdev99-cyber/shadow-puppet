@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#0b0714">
+  <meta name="theme-color" content="#0a0b09">
   <title>Shadow Puppet</title>
-  <link rel="icon" href="/shadow-puppet.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/browser.css">
-  <script src="/bootstrap-init.js"></script>
+  <link rel="icon" href="./shadow-puppet.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./browser.css">
 </head>
 <body>
   <header class="topbar">
@@ -17,7 +19,7 @@
       <span class="grip" id="dragGrip" aria-hidden="true" hidden>
         <svg viewBox="0 0 10 16" width="10" height="16"><g fill="currentColor"><circle cx="2" cy="2" r="1.4"/><circle cx="8" cy="2" r="1.4"/><circle cx="2" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="2" cy="14" r="1.4"/><circle cx="8" cy="14" r="1.4"/></g></svg>
       </span>
-      <img class="mark" src="/shadow-puppet.svg" alt="">
+      <img class="mark" src="./shadow-puppet.svg" alt="">
       <span class="brand-name">Shadow Puppet</span>
       <span class="mode-note" id="modeNote" hidden>drag to move</span>
     </div>
@@ -48,13 +50,13 @@
   <div class="browser-view">
     <iframe id="siteFrame" class="site-frame" title="Web page"></iframe>
     <div id="errorPane" class="error-pane" hidden>
-      <img class="error-mark" src="/shadow-puppet.svg" alt="">
+      <img class="error-mark" src="./shadow-puppet.svg" alt="">
       <h1>Shadow Puppet could not start</h1>
       <p id="errorText">The browser proxy did not respond.</p>
       <button id="retryButton" class="primary-button" type="button">Try again</button>
     </div>
   </div>
 
-  <script src="/browser.js"></script>
+  <script src="./browser.js"></script>
 </body>
 </html>

@@ -1,13 +1,18 @@
 (() => {
-  // Escaped proxied links land on /?goto=<url>. Hand them to the browser page.
+  // The app can be served at the root (local development) or below a path
+  // prefix such as /shadow-puppet on the public Puppet Show site. BASE is ""
+  // at the root and "/shadow-puppet" below it.
+  const BASE = location.pathname.replace(/\/[^/]*$/, "");
+  const ORIGIN = location.origin + BASE;
+
+  // Escaped proxied links land on <BASE>/?goto=<url>. Hand them to the browser
+  // page.
   const params = new URLSearchParams(location.search);
   const goto = params.get("goto");
   if (goto && /^https?:\/\//i.test(goto)) {
-    location.replace(`/browser.html?src=${encodeURIComponent(goto)}`);
+    location.replace(`${BASE}/browser.html?src=${encodeURIComponent(goto)}`);
     return;
   }
-
-  const ORIGIN = location.origin;
 
   // ── Bookmarklet sources ────────────────────────────────────────────────
   // These functions are serialized with Function.prototype.toString() and
@@ -35,6 +40,7 @@
     var existing = document.getElementById(ID);
     if (existing) { existing.remove(); return; }
 
+    var ORIGIN = new URL(O).origin;
     var vw = window.innerWidth || document.documentElement.clientWidth || 1024;
     var vh = window.innerHeight || document.documentElement.clientHeight || 768;
     var w = Math.max(320, Math.min(500, vw - 24));
@@ -51,16 +57,16 @@
       "width:" + w + "px!important;height:" + h + "px!important;min-width:300px!important;min-height:320px!important;" +
       "max-width:calc(100vw - 16px)!important;max-height:calc(100vh - 16px)!important;" +
       "z-index:2147483647!important;display:block!important;visibility:visible!important;opacity:1!important;" +
-      "margin:0!important;padding:0!important;border:1px solid #4a3866!important;border-radius:16px!important;" +
-      "overflow:hidden!important;resize:both!important;background:#0e0a16!important;box-sizing:border-box!important;" +
-      "box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.5)!important;transform:none!important;float:none!important;";
+      "margin:0!important;padding:0!important;border:1px solid rgba(167,139,250,.38)!important;border-radius:16px!important;" +
+      "overflow:hidden!important;resize:both!important;background:#0a0b09!important;box-sizing:border-box!important;" +
+      "box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.5)!important;transform:none!important;float:none!important;";
 
     var sh = host.attachShadow({ mode: "open" });
     var frame = document.createElement("iframe");
     frame.title = "Shadow Puppet";
     frame.setAttribute("allow", "fullscreen; autoplay; clipboard-read; clipboard-write; camera; microphone; geolocation");
     frame.setAttribute("allowfullscreen", "");
-    frame.style.cssText = "display:block!important;width:100%!important;height:100%!important;border:0!important;margin:0!important;background:#0e0a16!important;";
+    frame.style.cssText = "display:block!important;width:100%!important;height:100%!important;border:0!important;margin:0!important;background:#0a0b09!important;";
     sh.appendChild(frame);
 
     function detach() {
@@ -107,17 +113,17 @@
       detach();
       while (sh.firstChild) sh.removeChild(sh.firstChild);
       var box = document.createElement("div");
-      box.style.cssText = "display:flex;height:100%;width:100%;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px;text-align:center;background:radial-gradient(circle at 50% 32%,#261642,#0b0714 74%);color:#f6f0ff;font:13px/1.5 Inter,ui-sans-serif,system-ui,sans-serif;box-sizing:border-box;";
+      box.style.cssText = "display:flex;height:100%;width:100%;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px;text-align:center;background:radial-gradient(circle at 50% 32%,#1b132b,#0a0b09 74%);color:#eef2ea;font:13px/1.5 Manrope,ui-sans-serif,system-ui,sans-serif;box-sizing:border-box;";
       var title = document.createElement("strong");
       title.textContent = "This site blocks floating panels";
-      title.style.cssText = "font-size:15px;letter-spacing:-.01em;";
+      title.style.cssText = "font-size:15px;letter-spacing:-.01em;font-weight:800;";
       var note = document.createElement("span");
       note.textContent = "Its security policy does not allow Shadow Puppet to open inside this page.";
-      note.style.cssText = "max-width:280px;color:#a99bbd;font-size:12px;";
+      note.style.cssText = "max-width:280px;color:#9aa596;font-size:12px;";
       var btn = document.createElement("button");
       btn.type = "button";
       btn.textContent = "Open in popup window";
-      btn.style.cssText = "margin-top:4px;padding:9px 15px;border:0;border-radius:10px;background:linear-gradient(120deg,#8b5cf6,#5b2ea8);color:#fff;font:700 12px Inter,ui-sans-serif,system-ui,sans-serif;cursor:pointer;";
+      btn.style.cssText = "margin-top:4px;padding:10px 16px;border:0;border-radius:999px;background:#a78bfa;color:#180e2a;font:800 12px Manrope,ui-sans-serif,system-ui,sans-serif;cursor:pointer;";
       btn.addEventListener("click", function () {
         if (host.parentNode) host.remove();
         if (!openPopup(source)) popupBlockedMessage();
@@ -128,7 +134,7 @@
       sh.appendChild(box);
     }
     function onMessage(e) {
-      if (e.source !== frame.contentWindow || e.origin !== O) return;
+      if (e.source !== frame.contentWindow || e.origin !== ORIGIN) return;
       var d = e.data || {};
       if (d.channel !== "shadow-puppet") return;
       if (d.type === "ready") {
@@ -158,7 +164,7 @@
       var dir = e.effectiveDirective || e.violatedDirective || "";
       if (!/^(frame-src|child-src|default-src)$/.test(dir)) return;
       var uri = e.blockedURI || "";
-      if (uri && uri.indexOf(O) !== 0) return;
+      if (uri && uri.indexOf(ORIGIN) !== 0) return;
       onBlocked();
     }
 

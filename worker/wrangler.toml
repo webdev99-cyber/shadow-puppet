@@ -1,0 +1,13 @@
+name = "shadow-puppet-app"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+routes = [
+  { pattern = "port8080.dpdns.org/shadow-puppet", zone_name = "port8080.dpdns.org" },
+  { pattern = "port8080.dpdns.org/shadow-puppet/*", zone_name = "port8080.dpdns.org" },
+]
+
+[vars]
+UPSTREAM_ORIGIN = "https://shadow-puppet.onrender.com"
+PUBLIC_ORIGIN = "https://port8080.dpdns.org"

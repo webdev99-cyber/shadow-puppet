@@ -7,7 +7,41 @@ const PORT = Number(process.env.PORT || 3030);
 const PUBLIC_DIR = new URL("./public", import.meta.url).pathname;
 const TRUST_PROXY = process.env.RENDER === "true" || process.env.TRUST_PROXY === "true";
 
-const { routeRequest, routeUpgrade } = await bootstrap();
+// The public site serves Shadow Puppet below /shadow-puppet on
+// port8080.dpdns.org (a Cloudflare Worker forwards that path here). Locally
+// BASE_PATH is empty, so the app runs at the root of http://localhost:3030.
+function normalizeBasePath(value) {
+  let base = String(value || "").trim();
+  if (!base || base === "/") return "";
+  if (!base.startsWith("/")) base = `/${base}`;
+  base = base.replace(/\/+$/, "");
+  if (!/^\/[A-Za-z0-9._~/-]+$/.test(base) || base.split("/").includes("..")) {
+    throw new Error("BASE_PATH must be a simple URL path such as /shadow-puppet");
+  }
+  return base;
+}
+
+const BASE_PATH = normalizeBasePath(process.env.BASE_PATH);
+
+// Every URL proxy-bootstrap hands to the browser must carry the public path
+// prefix. The prefix also keeps the service worker scope and the Scramjet
+// proxy URLs inside /shadow-puppet/ instead of taking over the whole site.
+const bootstrapOptions = {
+  swPath: `${BASE_PATH}/sw.js`,
+  wispPath: `${BASE_PATH}/wisp/`,
+  epoxyClientPath: `${BASE_PATH}/clients/epoxy-client.js`,
+  libcurlClientPath: `${BASE_PATH}/clients/libcurl-client.js`,
+  bareClientPath: `${BASE_PATH}/clients/bare-client.js`,
+  bootstrapInitPath: `${BASE_PATH}/bootstrap-init.js`,
+  scramjetControllerApiPath: `${BASE_PATH}/controller/controller.api.js`,
+  scramjetControllerInjectPath: `${BASE_PATH}/controller/controller.inject.js`,
+  scramjetControllerSwPath: `${BASE_PATH}/controller/controller.sw.js`,
+  scramjetBundlePath: `${BASE_PATH}/scram/scramjet.js`,
+  scramjetWasmPath: `${BASE_PATH}/scram/scramjet.wasm`,
+  scramjetUtilsBundlePath: `${BASE_PATH}/scram/scramjet-utils.js`,
+};
+
+const { routeRequest, routeUpgrade } = await bootstrap(bootstrapOptions);
 const app = express();
 const server = http.createServer(app);
 const requestsByAddress = new Map();
@@ -20,8 +54,8 @@ const socketsByAddress = new Map();
 const BROWSER_CSP = [
   `default-src 'self' data: blob:`,
   `script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data:`,
-  `style-src 'self' 'unsafe-inline'`,
-  `font-src 'self' data:`,
+  `style-src 'self' 'unsafe-inline' https://fonts.googleapis.com`,
+  `font-src 'self' data: https://fonts.gstatic.com`,
   `img-src 'self' data: blob: https:`,
   `connect-src 'self' https: wss: ws:`,
   `frame-src 'self' blob: data:`,
@@ -36,7 +70,8 @@ const SITE_CSP = [
   // install page (javascript: URLs are governed by script-src). The page has
   // no user-supplied content.
   `script-src 'self' 'unsafe-inline'`,
-  `style-src 'self'`,
+  `style-src 'self' https://fonts.googleapis.com`,
+  `font-src 'self' https://fonts.gstatic.com`,
   `img-src 'self' data:`,
   `connect-src 'self'`,
   `object-src 'none'`,
@@ -85,12 +120,23 @@ setInterval(() => {
   }
 }, 60_000).unref();
 
+if (BASE_PATH) {
+  app.get("/", (_req, res) => res.redirect(302, `${BASE_PATH}/`));
+  app.get(BASE_PATH, (req, res, next) => {
+    // Express matches the trailing-slash form too; only the bare path should
+    // redirect so /shadow-puppet/ is served directly (no redirect loop).
+    if (req.path === `${BASE_PATH}/`) return next();
+    const query = req.originalUrl.slice(req.path.length);
+    res.redirect(301, `${BASE_PATH}/${query}`);
+  });
+}
+
 app.use(allowRequest, (req, res, next) => {
   if (routeRequest(req, res)) return;
   return next();
 });
 
-app.use(express.static(PUBLIC_DIR, {
+app.use(BASE_PATH || "/", express.static(PUBLIC_DIR, {
   dotfiles: "deny",
   etag: true,
   fallthrough: false,
@@ -117,6 +163,16 @@ app.use(express.static(PUBLIC_DIR, {
 }));
 
 server.on("upgrade", (req, socket, head) => {
+  // proxy-bootstrap's upgrade router only recognises /wisp/ paths, while the
+  // public Worker forwards us at BASE_PATH/wisp/*. Strip the prefix for the
+  // router and refuse any other upgrade path.
+  if (BASE_PATH) {
+    if (!req.url || !req.url.startsWith(`${BASE_PATH}/wisp/`)) {
+      socket.destroy();
+      return;
+    }
+    req.url = req.url.slice(BASE_PATH.length);
+  }
   const address = clientAddress(req);
   const active = socketsByAddress.get(address) || 0;
   if (active >= 12) {
@@ -133,5 +189,5 @@ server.on("upgrade", (req, socket, head) => {
 });
 
 server.listen(PORT, "0.0.0.0", () => {
-  console.log(`Shadow Puppet listening on ${PORT}`);
+  console.log(`Shadow Puppet listening on ${PORT}${BASE_PATH || "/"}`);
 });

@@ -1,5 +1,8 @@
 const $ = (id) => document.getElementById(id);
-const ORIGIN = location.origin;
+// This page can live at the root (local development) or below a path prefix
+// such as /shadow-puppet on the public Puppet Show site.
+const BASE = location.pathname.replace(/\/[^/]*$/, "");
+const ORIGIN = location.origin + BASE;
 const HOME_URL = "https://duckduckgo.com/";
 const inFrame = window.parent !== window;
 const params = new URLSearchParams(location.search);
@@ -9,6 +12,77 @@ let frame = null;
 let lastAddress = "";
 let lastTitle = "Shadow Puppet";
 let starting = false;
+let bootstrapPromise = null;
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error(`Failed to load script ${src}`));
+    document.head.appendChild(script);
+  });
+}
+
+// Mirrors @mercuryworkshop/proxy-bootstrap's client init, but passes the
+// public path prefix to the controller so the service worker scope, frame
+// prefixes and Scramjet asset paths all stay below BASE.
+function initBrowser() {
+  if (bootstrapPromise) return bootstrapPromise;
+  bootstrapPromise = (async () => {
+    const registration = await navigator.serviceWorker.register(`${BASE}/sw.js`, {
+      type: "classic",
+      updateViaCache: "none",
+    });
+    await navigator.serviceWorker.ready;
+    let serviceworker = registration.active;
+    if (!serviceworker) {
+      if (registration.installing) {
+        await new Promise((resolve) => {
+          const worker = registration.installing;
+          if (worker.state === "activated") return resolve();
+          const onChange = () => {
+            if (worker.state === "activated") {
+              worker.removeEventListener("statechange", onChange);
+              resolve();
+            }
+          };
+          worker.addEventListener("statechange", onChange);
+        });
+        serviceworker = registration.active;
+      } else if (registration.waiting) {
+        await new Promise((resolve) => {
+          navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true });
+        });
+        serviceworker = navigator.serviceWorker.controller;
+      }
+    }
+    if (!serviceworker) throw new Error("No service worker found in registration");
+
+    const scramjetPath = `${BASE}/scram/scramjet.js`;
+    const injectPath = `${BASE}/controller/controller.inject.js`;
+    const wasmPath = `${BASE}/scram/scramjet.wasm`;
+    await loadScript(scramjetPath);
+    await loadScript(`${BASE}/controller/controller.api.js`);
+    await loadScript(`${BASE}/scram/scramjet-utils.js`);
+    await loadScript(`${BASE}/clients/libcurl-client.js`);
+
+    const wisp = `${location.protocol === "https:" ? "wss:" : "ws:"}//${location.host}${BASE}/wisp/`;
+    const transport = new window.LibcurlTransport.LibcurlClient({ wisp });
+    const { Controller } = window.$scramjetController;
+    return new Controller({
+      serviceworker,
+      transport,
+      config: {
+        prefix: `${BASE}/~/sj/`,
+        scramjetPath,
+        injectPath,
+        wasmPath,
+      },
+    });
+  })();
+  return bootstrapPromise;
+}
 
 function postToParent(type, detail = {}) {
   if (!inFrame) return;
@@ -286,11 +360,11 @@ async function start() {
   postToParent("navigation", { url: startUrl, title: lastTitle });
 
   try {
-    controller = await initBootstrap();
+    controller = await initBrowser();
     await controller.wait();
     const urlWatcher = new $scramjetUtils.UrlWatcherPlugin((url) => announceAddress(realAddress(url)));
     const catchEscapedLinks = new $scramjetUtils.CatchEscapedLinksPlugin(
-      (url) => new URL(`/?goto=${encodeURIComponent(url.href)}`, ORIGIN),
+      (url) => new URL(`${ORIGIN}/?goto=${encodeURIComponent(url.href)}`),
     );
     frame = controller.createFrame($("siteFrame"), { plugins: [urlWatcher, catchEscapedLinks] });
     $("backButton").disabled = false;
