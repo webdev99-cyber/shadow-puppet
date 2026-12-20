@@ -19,23 +19,22 @@
   // injected into arbitrary pages as javascript: bookmarks, so each one must
   // stay fully self-contained (no references to anything outside its body).
 
-  // Helper to generate a long, random-looking URL similar to Puppet Master Light
-  // to avoid caching and provide a unique session for the opener.
-  function generateSessionId() {
-    const chars = "abcdefghijklmnopqrstuvwxyz0123456789";
-    let id = "";
-    for (let i = 0; i < 24; i++) id += chars.charAt(Math.floor(Math.random() * chars.length));
-    return id;
-  }
+
 
   function shadowPopupBookmarklet(O) {
+        function genSid() {
+      var chars = "abcdefghijklmnopqrstuvwxyz0123456789";
+      var id = "";
+      for (var i = 0; i < 24; i++) id += chars.charAt(Math.floor(Math.random() * chars.length));
+      return id;
+    }
     var sw = screen.availWidth || 1280;
     var sh = screen.availHeight || 800;
     var w = Math.max(380, Math.min(560, sw - 40));
     var h = Math.max(480, Math.min(840, sh - 80));
     var left = Math.round((sw - w) / 2);
     var top = Math.round((sh - h) / 2);
-    var url = O + "/browser.html?mode=popup&src=" + encodeURIComponent(location.href) + "&sid=" + generateSessionId();
+    var url = O + "/browser.html?mode=popup&src=" + encodeURIComponent(location.href) + "&sid=" + genSid();
     var p = window.open(url, "shadow-puppet", "popup=yes,width=" + w + ",height=" + h + ",left=" + left + ",top=" + top + ",resizable=yes,scrollbars=yes");
     if (p) {
       try { p.focus(); } catch (e) {}
@@ -45,6 +44,12 @@
   }
 
   function shadowOverlayBookmarklet(O, auto) {
+        function genSid() {
+      var chars = "abcdefghijklmnopqrstuvwxyz0123456789";
+      var id = "";
+      for (var i = 0; i < 24; i++) id += chars.charAt(Math.floor(Math.random() * chars.length));
+      return id;
+    }
     var ID = "__shadow_puppet_root__";
     var existing = document.getElementById(ID);
     if (existing) { existing.remove(); return; }
@@ -99,7 +104,7 @@
     function openPopup(url) {
       var p = null;
       try {
-        p = window.open(O + "/browser.html?mode=popup&src=" + encodeURIComponent(url) + "&sid=" + generateSessionId(), "shadow-puppet", popupFeatures());
+        p = window.open(O + "/browser.html?mode=popup&src=" + encodeURIComponent(url) + "&sid=" + genSid(), "shadow-puppet", popupFeatures());
       } catch (e) {}
       if (p) { try { p.focus(); } catch (e) {} }
       return p;
@@ -181,7 +186,7 @@
     window.addEventListener("securitypolicyviolation", onViolation);
     if (auto) timer = setTimeout(function () { if (!handshake) onBlocked(); }, 20000);
     (document.documentElement || document.body).appendChild(host);
-    frame.src = O + "/browser.html?mode=overlay&src=" + encodeURIComponent(source) + "&sid=" + generateSessionId();
+    frame.src = O + "/browser.html?mode=overlay&src=" + encodeURIComponent(source) + "&sid=" + genSid();
   }
 
   // ── Bookmarklet link generation ────────────────────────────────────────
