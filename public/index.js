@@ -24,9 +24,10 @@
   function shadowPopupBookmarklet(O) {
         function genSid() {
       var chars = "abcdefghijklmnopqrstuvwxyz0123456789";
-      var id = "";
-      for (var i = 0; i < 24; i++) id += chars.charAt(Math.floor(Math.random() * chars.length));
-      return id;
+      var p1 = "", p2 = "";
+      for (var i = 0; i < 32; i++) p1 += chars.charAt(Math.floor(Math.random() * chars.length));
+      for (var i = 0; i < 32; i++) p2 += chars.charAt(Math.floor(Math.random() * chars.length));
+      return p1 + "/" + p2;
     }
     var sw = screen.availWidth || 1280;
     var sh = screen.availHeight || 800;
@@ -46,9 +47,10 @@
   function shadowOverlayBookmarklet(O, auto) {
         function genSid() {
       var chars = "abcdefghijklmnopqrstuvwxyz0123456789";
-      var id = "";
-      for (var i = 0; i < 24; i++) id += chars.charAt(Math.floor(Math.random() * chars.length));
-      return id;
+      var p1 = "", p2 = "";
+      for (var i = 0; i < 32; i++) p1 += chars.charAt(Math.floor(Math.random() * chars.length));
+      for (var i = 0; i < 32; i++) p2 += chars.charAt(Math.floor(Math.random() * chars.length));
+      return p1 + "/" + p2;
     }
     var ID = "__shadow_puppet_root__";
     var existing = document.getElementById(ID);

@@ -3,7 +3,7 @@ const $ = (id) => document.getElementById(id);
 // such as /shadow-puppet on the public Puppet Show site.
 const BASE = location.pathname.replace(/\/[^/]*$/, "");
 const ORIGIN = location.origin + BASE;
-const HOME_URL = "https://duckduckgo.com/";
+const HOME_URL = "https://www.google.com/";
 const inFrame = window.parent !== window;
 const params = new URLSearchParams(location.search);
 
@@ -344,8 +344,10 @@ async function start() {
   if (starting) return;
   starting = true;
 
+  // When launched without an explicit src parameter (e.g. opened directly from the portal),
+  // default to Google instead of loading the current page or opening blank.
+  const requested = params.get("src") || HOME_URL;
   let startUrl = HOME_URL;
-  const requested = params.get("src");
   if (requested) {
     try {
       startUrl = normalizeAddress(requested).href;
