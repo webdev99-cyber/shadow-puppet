@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0714">
+  <title>Shadow Puppet</title>
+  <link rel="icon" href="/shadow-puppet.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/browser.css">
+  <script src="/bootstrap-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="dragZone" title="Drag to move Shadow Puppet">
+      <span class="grip" id="dragGrip" aria-hidden="true" hidden>
+        <svg viewBox="0 0 10 16" width="10" height="16"><g fill="currentColor"><circle cx="2" cy="2" r="1.4"/><circle cx="8" cy="2" r="1.4"/><circle cx="2" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="2" cy="14" r="1.4"/><circle cx="8" cy="14" r="1.4"/></g></svg>
+      </span>
+      <img class="mark" src="/shadow-puppet.svg" alt="">
+      <span class="brand-name">Shadow Puppet</span>
+      <span class="mode-note" id="modeNote" hidden>drag to move</span>
+    </div>
+    <div class="window-actions">
+      <button id="popoutButton" class="quiet-button" type="button" title="Open in its own window" aria-label="Open in its own window" hidden>Open as window</button>
+      <button id="closeButton" class="icon-button" type="button" title="Close Shadow Puppet" aria-label="Close Shadow Puppet" hidden>✕</button>
+    </div>
+  </header>
+
+  <div class="browser-toolbar">
+    <button id="backButton" class="icon-button" type="button" title="Back" aria-label="Back" disabled>‹</button>
+    <button id="forwardButton" class="icon-button" type="button" title="Forward" aria-label="Forward" disabled>›</button>
+    <button id="reloadButton" class="icon-button" type="button" title="Reload" aria-label="Reload">↻</button>
+    <form id="addressForm" class="address-form" autocomplete="off">
+      <label class="sr-only" for="address">Search or enter address</label>
+      <span class="search-mark" aria-hidden="true">⌕</span>
+      <input id="address" type="text" inputmode="url" placeholder="Search or enter a website address" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button type="submit">Go</button>
+    </form>
+    <button id="homeButton" class="icon-button" type="button" title="Open DuckDuckGo" aria-label="Open DuckDuckGo">⌂</button>
+  </div>
+
+  <div class="browser-subbar">
+    <span id="pageTitle">Shadow Puppet</span>
+    <span id="browserStatus" role="status">Starting…</span>
+  </div>
+
+  <div class="browser-view">
+    <iframe id="siteFrame" class="site-frame" title="Web page"></iframe>
+    <div id="errorPane" class="error-pane" hidden>
+      <img class="error-mark" src="/shadow-puppet.svg" alt="">
+      <h1>Shadow Puppet could not start</h1>
+      <p id="errorText">The browser proxy did not respond.</p>
+      <button id="retryButton" class="primary-button" type="button">Try again</button>
+    </div>
+  </div>
+
+  <script src="/browser.js"></script>
+</body>
+</html>

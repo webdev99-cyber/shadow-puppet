@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Shadow Puppet dog logo">
+  <defs>
+    <linearGradient id="sp-tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2c1850"/>
+      <stop offset="0.55" stop-color="#170d29"/>
+      <stop offset="1" stop-color="#0b0616"/>
+    </linearGradient>
+    <radialGradient id="sp-glow" cx="0.5" cy="0.56" r="0.5">
+      <stop offset="0" stop-color="#9d70f2" stop-opacity="0.62"/>
+      <stop offset="0.62" stop-color="#7a45d8" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#7a45d8" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="sp-clip"><rect width="128" height="128" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#sp-clip)">
+    <rect width="128" height="128" fill="url(#sp-tile)"/>
+    <ellipse cx="64" cy="74" rx="56" ry="44" fill="url(#sp-glow)"/>
+    <!-- marionette control bar and strings -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M64 7v12" stroke="#d9c4ff" stroke-width="3.4" opacity="0.9"/>
+      <path d="M44 19h40" stroke="#d9c4ff" stroke-width="3.4" opacity="0.9"/>
+      <path d="M48 20 42 36" stroke="#bfa0ff" stroke-width="1.6" opacity="0.7"/>
+      <path d="M64 20v24" stroke="#bfa0ff" stroke-width="1.6" opacity="0.7"/>
+      <path d="M80 20 100 40" stroke="#bfa0ff" stroke-width="1.6" opacity="0.7"/>
+    </g>
+    <g fill="#d9c4ff" opacity="0.9">
+      <circle cx="64" cy="7" r="2.6"/>
+      <circle cx="44" cy="19" r="2.4"/>
+      <circle cx="84" cy="19" r="2.4"/>
+    </g>
+    <!-- shadow puppet dog silhouette -->
+    <path d="M95 57c8-4 12-14 10-26" fill="none" stroke="#0a0514" stroke-width="6.5" stroke-linecap="round"/>
+    <path fill="#0a0514" d="M16 57c0-5 4-8 10-8l7-5 8-21 10 20c9 1 19 5 31 6 8 1 14 5 15 13 1 8-1 18-2 26l0 13H84l0-13c-2-4-6-6-12-7l-12 1-4 4v15H45V86c-1-8-3-16-7-20l-8-2c-8-1-14-3-14-7z"/>
+    <!-- cut-out eye -->
+    <ellipse cx="35" cy="47" rx="2.4" ry="3" fill="#c9a9ff" opacity="0.9"/>
+    <!-- ground shadow -->
+    <ellipse cx="68" cy="105" rx="34" ry="3.4" fill="#05030b" opacity="0.55"/>
+  </g>
+</svg>

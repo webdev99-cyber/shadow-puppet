@@ -1,0 +1,32 @@
+{
+  "name": "shadow-puppet",
+  "version": "1.0.0",
+  "description": "Shadow Puppet - a bookmarklet-launched web browser with overlay, popup, and auto modes",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "browser",
+    "bookmarklet",
+    "proxy"
+  ],
+  "author": "webdev99-cyber",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webdev99-cyber/shadow-puppet.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@mercuryworkshop/proxy-bootstrap": "0.0.5",
+    "@mercuryworkshop/scramjet": "2.1.0",
+    "@mercuryworkshop/scramjet-controller": "0.1.0",
+    "@mercuryworkshop/scramjet-utils": "0.1.0",
+    "express": "4.21.2"
+  }
+}

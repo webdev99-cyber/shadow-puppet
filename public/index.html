@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0714">
+  <meta name="description" content="Shadow Puppet turns any page into a floating browser — drag one bookmarklet to your bookmarks bar and click it on any website.">
+  <title>Shadow Puppet — Bookmarklet Browser</title>
+  <link rel="icon" href="/shadow-puppet.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/index.css">
+  <script src="/index.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <img class="mark" src="/shadow-puppet.svg" alt="">
+      <span>Shadow Puppet <small>BOOKMARKLET BROWSER</small></span>
+    </a>
+    <span class="privacy"><span class="privacy-dot"></span> No accounts. No AI keys. Just a browser in your bookmarks bar.</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img class="hero-mark" src="/shadow-puppet.svg" alt="Shadow Puppet dog logo">
+      <p class="eyebrow">BOOKMARKLET BROWSER</p>
+      <h1>Browse any page as a <span>shadow</span>.</h1>
+      <p class="lede">Shadow Puppet opens the page you are on inside a proxied browser — floating over the site, in its own compact window, or automatically whichever works. Drag a button below to your bookmarks bar, then click it on any website.</p>
+    </section>
+
+    <section class="cards" aria-label="Shadow Puppet bookmarklets">
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="3"/>
+            <rect x="10.5" y="11" width="8" height="6.5" rx="2" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <p class="eyebrow">FLOATING PANEL</p>
+        <h2>Overlay</h2>
+        <p class="card-copy">Opens Shadow Puppet as a resizable panel in the corner of the page. Drag its title bar to move it, pull the corner to resize, and click again to close.</p>
+        <div class="card-actions">
+          <a id="bm-overlay" class="bookmarklet" draggable="true" title="Drag me to your bookmarks bar">Shadow Puppet · Overlay</a>
+          <button class="copy" type="button" data-copy="bm-overlay" title="Copy bookmarklet link">Copy</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="3"/>
+            <path d="M3 9.5h18"/>
+            <path d="M6 7.3h.01M8.6 7.3h.01" stroke-width="2.4"/>
+          </svg>
+        </div>
+        <p class="eyebrow">ITS OWN WINDOW</p>
+        <h2>Popup</h2>
+        <p class="card-copy">Opens Shadow Puppet in a separate browser window. Works on every site, including ones whose security policy blocks embedded panels.</p>
+        <div class="card-actions">
+          <a id="bm-popup" class="bookmarklet" draggable="true" title="Drag me to your bookmarks bar">Shadow Puppet · Popup</a>
+          <button class="copy" type="button" data-copy="bm-popup" title="Copy bookmarklet link">Copy</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="3"/>
+            <path d="M8.5 15.5 15 9M15 9h-3.4M15 9v3.4"/>
+          </svg>
+        </div>
+        <p class="eyebrow">SMART FALLBACK</p>
+        <h2>Auto</h2>
+        <p class="card-copy">Tries the floating overlay first. If the site does not allow Shadow Puppet to embed there, it opens in a popup window instead — no clicks wasted.</p>
+        <div class="card-actions">
+          <a id="bm-auto" class="bookmarklet" draggable="true" title="Drag me to your bookmarks bar">Shadow Puppet · Auto</a>
+          <button class="copy" type="button" data-copy="bm-auto" title="Copy bookmarklet link">Copy</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="how" aria-labelledby="how-title">
+      <h2 id="how-title" class="sr-only">How to install</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <strong>Show your bookmarks bar</strong>
+          <span>Press <kbd>⌘</kbd><kbd>⇧</kbd><kbd>B</kbd> on Mac or <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>B</kbd> on Windows and Linux.</span>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <strong>Drag a button to the bar</strong>
+          <span>Drag <em>Overlay</em>, <em>Popup</em>, or <em>Auto</em> from above onto the bookmarks bar. You can install all three.</span>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <strong>Click it on any website</strong>
+          <span>The page you are viewing opens inside Shadow Puppet. Click the bookmarklet again to close an overlay.</span>
+        </li>
+      </ol>
+      <p class="fine-print">Works best in Chrome. Sites with a strict Content-Security-Policy can block embedded frames — use <strong>Auto</strong> or <strong>Popup</strong> there. Shadow Puppet opens pages through its own proxy, so logins from your original tab are not carried over. <a href="/credits.html">Credits &amp; licenses</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Shadow Puppet</span>
+    <span class="footer-dot">·</span>
+    <span>A bookmarklet browser in deep purple.</span>
+    <span class="footer-dot">·</span>
+    <a href="https://github.com/webdev99-cyber/shadow-puppet" rel="noopener">Source on GitHub</a>
+  </footer>
+</body>
+</html>
