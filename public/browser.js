@@ -74,7 +74,7 @@ function initBrowser() {
       serviceworker,
       transport,
       config: {
-        prefix: `${BASE}/~/sj/`,
+            prefix: `${BASE}/~/${Math.random().toString(36).slice(2, 10)}/${Math.random().toString(36).slice(2, 10)}/`,
         scramjetPath,
         injectPath,
         wasmPath,
