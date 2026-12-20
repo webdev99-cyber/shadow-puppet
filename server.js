@@ -57,7 +57,7 @@ const BROWSER_CSP = [
   `style-src 'self' 'unsafe-inline' https://fonts.googleapis.com`,
   `font-src 'self' data: https://fonts.gstatic.com`,
   `img-src 'self' data: blob: https:`,
-  `connect-src 'self' https: wss: ws: data:`,
+  `connect-src 'self' https: wss: ws: data: blob:`,
   `frame-src 'self' blob: data:`,
   `object-src 'none'`,
   `base-uri 'self'`,
