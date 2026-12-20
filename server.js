@@ -28,7 +28,7 @@ const BASE_PATH = normalizeBasePath(process.env.BASE_PATH);
 // proxy URLs inside /shadow-puppet/ instead of taking over the whole site.
 const bootstrapOptions = {
   swPath: `${BASE_PATH}/sw.js`,
-  wispPath: `${BASE_PATH}/wisp/`,
+  wispPath: "/wisp/",
   epoxyClientPath: `${BASE_PATH}/clients/epoxy-client.js`,
   libcurlClientPath: `${BASE_PATH}/clients/libcurl-client.js`,
   bareClientPath: `${BASE_PATH}/clients/bare-client.js`,
@@ -139,7 +139,7 @@ app.use(allowRequest, (req, res, next) => {
 app.use(BASE_PATH || "/", express.static(PUBLIC_DIR, {
   dotfiles: "deny",
   etag: true,
-  fallthrough: false,
+  fallthrough: true,
   index: "index.html",
   maxAge: "1h",
   setHeaders(res, filePath) {
